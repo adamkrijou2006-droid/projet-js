@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chambres - Gestion Hôtelière</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-hotel" style="font-size: 40px;"></i>
+                <h2>Gestion Hôtelière</h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="../dashboard.html" class="menu-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tableau de Bord</span>
+                </a>
+                <a href="rooms.html" class="menu-item active">
+                    <i class="fas fa-bed"></i>
+                    <span>Chambres</span>
+                </a>
+                <a href="guests.html" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Clients</span>
+                </a>
+                <a href="bookings.html" class="menu-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Réservations</span>
+                </a>
+                <a href="services.html" class="menu-item">
+                    <i class="fas fa-concierge-bell"></i>
+                    <span>Services</span>
+                </a>
+                <a href="staff.html" class="menu-item">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Personnel</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <h1><i class="fas fa-bed"></i> Gestion des Chambres</h1>
+                </div>
+                <div class="navbar-right">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <span id="userName">Administrateur</span>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Table Container -->
+                <div class="table-container">
+                    <!-- Table Header -->
+                    <div class="table-header">
+                        <h2>Liste des Chambres</h2>
+                        <div class="table-actions">
+                            <!-- Search -->
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchInput" placeholder="Rechercher...">
+                            </div>
+                            
+                            <!-- Filter by Status -->
+                            <select id="statusFilter" style="padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                                <option value="">Tous les statuts</option>
+                                <option value="available">Disponible</option>
+                                <option value="occupied">Occupée</option>
+                                <option value="maintenance">Maintenance</option>
+                            </select>
+                            
+                            <!-- Filter by Type -->
+                            <select id="typeFilter" style="padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                                <option value="">Tous les types</option>
+                                <option value="simple">Simple</option>
+                                <option value="double">Double</option>
+                                <option value="suite">Suite</option>
+                                <option value="deluxe">Deluxe</option>
+                            </select>
+                            
+                            <!-- Export CSV -->
+                            <button class="btn-export" onclick="exportToCSV()">
+                                <i class="fas fa-file-csv"></i> CSV
+                            </button>
+                            
+                            <!-- Add Button -->
+                            <button class="btn-add" onclick="openAddModal()">
+                                <i class="fas fa-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <table>
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable('number')">Numéro <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable('type')">Type <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable('price')">Prix/Nuit <i class="fas fa-sort"></i></th>
+                                <th onclick="sortTable('status')">Statut <i class="fas fa-sort"></i></th>
+                                <th>Équipements</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsTableBody">
+                            <!-- Les données seront chargées ici par JavaScript -->
+                        </tbody>
+                    </table>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <div class="pagination-info">
+                            Affichage <span id="startEntry">1</span> à <span id="endEntry">10</span> sur <span id="totalEntries">0</span> entrées
+                        </div>
+                        <div class="pagination-buttons" id="paginationButtons">
+                            <!-- Les boutons seront générés par JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Ajouter/Modifier -->
+    <div class="modal" id="roomModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Ajouter une Chambre</h3>
+                <button class="btn-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="roomForm">
+                    <input type="hidden" id="roomId">
+                    
+                    <div class="form-group">
+                        <label for="roomNumber">Numéro de Chambre *</label>
+                        <input type="text" id="roomNumber" required>
+                        <span class="error-message" id="numberError">Numéro requis</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roomType">Type *</label>
+                        <select id="roomType" required>
+                            <option value="">Sélectionnez un type</option>
+                            <option value="simple">Simple</option>
+                            <option value="double">Double</option>
+                            <option value="suite">Suite</option>
+                            <option value="deluxe">Deluxe</option>
+                        </select>
+                        <span class="error-message" id="typeError">Type requis</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roomPrice">Prix par Nuit (DH) *</label>
+                        <input type="number" id="roomPrice" min="0" required>
+                        <span class="error-message" id="priceError">Prix requis</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roomStatus">Statut *</label>
+                        <select id="roomStatus" required>
+                            <option value="">Sélectionnez un statut</option>
+                            <option value="available">Disponible</option>
+                            <option value="occupied">Occupée</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                        <span class="error-message" id="statusError">Statut requis</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="roomEquipments">Équipements</label>
+                        <input type="text" id="roomEquipments" placeholder="Ex: WiFi, TV, Climatisation">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Annuler</button>
+                <button class="btn btn-primary" onclick="saveRoom()">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SweetAlert2 pour les confirmations -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Nos scripts -->
+    <script src="../js/i18n.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/entities/rooms.js"></script>
+</body>
+</html>

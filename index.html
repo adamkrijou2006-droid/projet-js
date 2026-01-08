@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Gestion Hôtelière</title>
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <!-- En-tête de connexion -->
+            <div class="login-header">
+                <i class="fas fa-hotel"></i>
+                <h1>Gestion Hôtelière</h1>
+                <p>Connectez-vous pour accéder au système</p>
+            </div>
+
+            <!-- Formulaire de connexion -->
+            <div class="login-body">
+                <form id="loginForm">
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            placeholder="Entrez votre email"
+                            required
+                        >
+                        <span class="error-message" id="emailError">Email invalide</span>
+                    </div>
+
+                    <!-- Mot de passe -->
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Mot de passe
+                        </label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="Entrez votre mot de passe"
+                            required
+                        >
+                        <span class="error-message" id="passwordError">Mot de passe requis</span>
+                    </div>
+
+                    <!-- Message d'erreur général -->
+                    <div class="error-message" id="loginError" style="margin-bottom: 15px;">
+                        Email ou mot de passe incorrect
+                    </div>
+
+                    <!-- Bouton de connexion -->
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </button>
+                </form>
+
+
+            </div>
+
+            <!-- Pied de page -->
+            <div class="login-footer">
+                <p>&copy; 2025 Gestion Hôtelière. Tous droits réservés.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript pour l'authentification -->
+    <script src="js/auth.js"></script>
+</body>
+</html>
